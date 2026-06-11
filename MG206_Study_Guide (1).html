@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG206 Marketing — Exam Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #f8f7f2; color: #1a1a1a; line-height: 1.7; }
+
+  /* Header */
+  .header { background: #1a1a2e; color: #fff; padding: 2.5rem 2rem 2rem; }
+  .header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+  .header p { color: #a0aec0; font-size: 0.95rem; margin-top: 0.4rem; }
+  .badge-row { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.12); border-radius: 20px; padding: 4px 12px; font-size: 0.8rem; color: #e2e8f0; }
+
+  /* Nav tabs */
+  .nav { display: flex; overflow-x: auto; background: #16213e; border-bottom: 2px solid #0f3460; padding: 0 2rem; gap: 0; }
+  .nav button { background: none; border: none; color: #a0aec0; padding: 0.9rem 1.1rem; cursor: pointer; font-size: 0.85rem; font-family: inherit; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+  .nav button:hover { color: #fff; }
+  .nav button.active { color: #63b3ed; border-bottom-color: #63b3ed; font-weight: 600; }
+
+  /* Content */
+  .content { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Section titles */
+  .section-title { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 3px solid #63b3ed; }
+
+  /* Priority cards */
+  .priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .priority-card { background: #fff; border-radius: 12px; padding: 1.25rem; border-left: 5px solid; }
+  .priority-card.p1 { border-color: #e53e3e; }
+  .priority-card.p2 { border-color: #dd6b20; }
+  .priority-card.p3 { border-color: #38a169; }
+  .priority-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .p1 .priority-label { color: #e53e3e; }
+  .p2 .priority-label { color: #dd6b20; }
+  .p3 .priority-label { color: #38a169; }
+  .priority-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #2d3748; }
+  .priority-card ul { list-style: none; padding: 0; }
+  .priority-card ul li { font-size: 0.88rem; color: #4a5568; padding: 2px 0; padding-left: 1rem; position: relative; }
+  .priority-card ul li::before { content: "•"; position: absolute; left: 0; color: #a0aec0; }
+
+  /* Frequency table */
+  .freq-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .freq-table th { background: #1a1a2e; color: #fff; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; }
+  .freq-table td { padding: 0.7rem 1rem; border-bottom: 1px solid #edf2f7; font-size: 0.9rem; }
+  .freq-table tr:last-child td { border-bottom: none; }
+  .freq-table tr:hover td { background: #f7fafc; }
+  .bar-cell { display: flex; align-items: center; gap: 8px; }
+  .bar { height: 10px; border-radius: 5px; background: #63b3ed; }
+  .bar.high { background: #e53e3e; }
+  .bar.med { background: #dd6b20; }
+  .bar.low { background: #38a169; }
+  .freq-num { font-weight: 700; font-size: 0.85rem; min-width: 20px; }
+
+  /* Definition cards */
+  .def-grid { display: grid; gap: 0.75rem; }
+  .def-card { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; border: 1px solid #e2e8f0; }
+  .def-term { font-weight: 700; color: #1a1a2e; font-size: 0.95rem; }
+  .def-text { color: #4a5568; font-size: 0.88rem; margin-top: 0.3rem; line-height: 1.5; }
+  .def-chapter { font-size: 0.75rem; color: #a0aec0; margin-top: 0.3rem; }
+
+  /* Process cards */
+  .process-card { background: #fff; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; border: 1px solid #e2e8f0; }
+  .process-title { font-weight: 700; color: #1a1a2e; font-size: 1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+  .process-title .tag { background: #ebf8ff; color: #2b6cb0; font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .steps-list { display: flex; gap: 6px; flex-wrap: wrap; }
+  .step { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; color: #4a5568; display: flex; align-items: center; gap: 5px; }
+  .step-num { background: #1a1a2e; color: #fff; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+
+  /* Topic deep dives */
+  .topic-card { background: #fff; border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden; border: 1px solid #e2e8f0; }
+  .topic-header { background: #1a1a2e; color: #fff; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+  .topic-header h3 { font-size: 1rem; font-weight: 700; }
+  .topic-body { padding: 1.25rem; }
+  .topic-section { margin-bottom: 1rem; }
+  .topic-section-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #718096; margin-bottom: 0.5rem; }
+  .topic-section p, .topic-section li { font-size: 0.88rem; color: #4a5568; line-height: 1.5; }
+  .topic-section ul { padding-left: 1.2rem; }
+  .topic-section li { margin-bottom: 3px; }
+  .exam-q { background: #fffbeb; border-left: 3px solid #f6ad55; padding: 0.6rem 0.8rem; border-radius: 0 6px 6px 0; font-size: 0.85rem; color: #744210; margin-bottom: 6px; font-style: italic; }
+
+  /* Predicted topics */
+  .predicted-item { background: #fff; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border: 1px solid #e2e8f0; display: flex; gap: 1rem; align-items: flex-start; }
+  .predicted-badge { background: #fed7d7; color: #c53030; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .predicted-badge.likely { background: #feebc8; color: #c05621; }
+  .predicted-content h4 { font-size: 0.95rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.3rem; }
+  .predicted-content p { font-size: 0.85rem; color: #4a5568; }
+
+  /* repeat tag */
+  .repeat-tag { background: #fed7d7; color: #c53030; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+
+  @media (max-width: 600px) {
+    .nav button { padding: 0.8rem 0.7rem; font-size: 0.78rem; }
+    .content { padding: 1.25rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>MG206: Marketing Principles &amp; Strategies</h1>
+  <p>Exam Study Guide — Compiled from 3 Past Papers (2023, 2024, 2025) + 10 Lecture Chapters</p>
+  <div class="badge-row">
+    <span class="badge">📄 3 Past Papers Analysed</span>
+    <span class="badge">📚 10 Chapters Covered</span>
+    <span class="badge">⏱ 3 Hours Exam</span>
+    <span class="badge">🎯 Part 1: Case Study (20 marks) + Part 2: 5/8 Questions (30 marks)</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="active" onclick="showSection('s1', this)">📊 Topic Frequency</button>
+  <button onclick="showSection('s2', this)">🎯 Priority List</button>
+  <button onclick="showSection('s3', this)">📖 Definitions</button>
+  <button onclick="showSection('s4', this)">🔄 Stages &amp; Processes</button>
+  <button onclick="showSection('s5', this)">💡 Deep Dives (P1)</button>
+  <button onclick="showSection('s6', this)">🔮 Predicted Topics</button>
+</nav>
+
+<div class="content">
+
+<!-- SECTION 1: FREQUENCY -->
+<div id="s1" class="section active">
+  <div class="section-title">Section 1: Topic Frequency Ranking</div>
+  <p style="font-size:0.9rem;color:#718096;margin-bottom:1.25rem;">Based on analysis of all 3 past papers (2023, 2024, 2025). Topics appearing across multiple papers are highest priority.</p>
+  <table class="freq-table">
+    <thead>
+      <tr><th>#</th><th>Topic</th><th>Chapter</th><th>Papers (out of 3)</th><th>Frequency</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Product Life Cycle (PLC)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 9</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>2</td><td><strong>Market Segmentation (Behavioral)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 7</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>3</td><td><strong>Business Markets vs Consumer Markets</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 6</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>4</td><td><strong>Advertising (Objectives, Execution Styles, Media)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 15</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>5</td><td><strong>Marketing Channels (Consumer &amp; Business)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 12</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>6</td><td><strong>Pricing (Demand, Elasticity, Break-even)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 10</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>7</td><td><strong>Promotion Tools (Consumer &amp; Trade)</strong> <span class="repeat-tag">REPEAT</span></td><td>Ch. 15</td><td>3/3</td><td><div class="bar-cell"><div class="bar high" style="width:120px"></div><span class="freq-num" style="color:#e53e3e">3</span></div></td></tr>
+      <tr><td>8</td><td>Product &amp; Service Decisions (Individual)</td><td>Ch. 8</td><td>2/3</td><td><div class="bar-cell"><div class="bar med" style="width:80px"></div><span class="freq-num" style="color:#dd6b20">2</span></div></td></tr>
+      <tr><td>9</td><td>Consumer Buyer Behaviour (Personal/Psychological)</td><td>Ch. 5</td><td>2/3</td><td><div class="bar-cell"><div class="bar med" style="width:80px"></div><span class="freq-num" style="color:#dd6b20">2</span></div></td></tr>
+      <tr><td>10</td><td>Positioning &amp; Value Propositions</td><td>Ch. 7</td><td>2/3</td><td><div class="bar-cell"><div class="bar med" style="width:80px"></div><span class="freq-num" style="color:#dd6b20">2</span></div></td></tr>
+      <tr><td>11</td><td>New Product Development (NPD) &amp; Failure Reasons</td><td>Ch. 9</td><td>2/3</td><td><div class="bar-cell"><div class="bar med" style="width:80px"></div><span class="freq-num" style="color:#dd6b20">2</span></div></td></tr>
+      <tr><td>12</td><td>Product Mix &amp; Product Line Decisions</td><td>Ch. 8</td><td>2/3</td><td><div class="bar-cell"><div class="bar med" style="width:80px"></div><span class="freq-num" style="color:#dd6b20">2</span></div></td></tr>
+      <tr><td>13</td><td>CRM &amp; Customer Relationships</td><td>Ch. 1</td><td>1/3</td><td><div class="bar-cell"><div class="bar low" style="width:40px"></div><span class="freq-num" style="color:#38a169">1</span></div></td></tr>
+      <tr><td>14</td><td>Marketing Environment (Micro/Macro)</td><td>Ch. 3</td><td>1/3</td><td><div class="bar-cell"><div class="bar low" style="width:40px"></div><span class="freq-num" style="color:#38a169">1</span></div></td></tr>
+      <tr><td>15</td><td>Personal Selling (Salesperson Talents)</td><td>Ch. 15</td><td>1/3</td><td><div class="bar-cell"><div class="bar low" style="width:40px"></div><span class="freq-num" style="color:#38a169">1</span></div></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem;color:#a0aec0;margin-top:0.75rem;">⚠️ Note: Part 1 is always a case study — any topic can appear. Part 2 tests specific chapter knowledge.</p>
+</div>
+
+<!-- SECTION 2: PRIORITY LIST -->
+<div id="s2" class="section">
+  <div class="section-title">Section 2: Priority Study List</div>
+  <div class="priority-grid">
+    <div class="priority-card p1">
+      <div class="priority-label">🔴 Priority 1 — Study First</div>
+      <h3>Appears in ALL 3 papers</h3>
+      <ul>
+        <li>Product Life Cycle (PLC) — stages, strategies</li>
+        <li>Market Segmentation — especially behavioral variables</li>
+        <li>Business Market vs Consumer Market</li>
+        <li>Advertising — objectives, execution styles, media</li>
+        <li>Marketing Channels — consumer channels, VMS</li>
+        <li>Pricing — demand, elasticity, break-even</li>
+        <li>Promotion Tools — consumer &amp; trade</li>
+      </ul>
+    </div>
+    <div class="priority-card p2">
+      <div class="priority-label">🟠 Priority 2 — Study Next</div>
+      <h3>Appears in 2 papers</h3>
+      <ul>
+        <li>Individual Product &amp; Service Decisions</li>
+        <li>Consumer Behaviour — personal &amp; psychological factors</li>
+        <li>Positioning &amp; Value Propositions (5 types)</li>
+        <li>New Product Development — 8 stages + failure reasons</li>
+        <li>Product Mix &amp; Product Line decisions</li>
+      </ul>
+    </div>
+    <div class="priority-card p3">
+      <div class="priority-label">🟢 Priority 3 — Low Priority</div>
+      <h3>Appears in 1 paper</h3>
+      <ul>
+        <li>CRM &amp; Customer Relationship Levels</li>
+        <li>Marketing Environment (Micro/Macro)</li>
+        <li>Personal Selling Talents</li>
+        <li>Public Relations Tools</li>
+        <li>Intermarket Segmentation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:#fff;border-radius:12px;padding:1.25rem;border:2px solid #fed7d7;margin-top:0.5rem;">
+    <div style="font-weight:700;color:#c53030;margin-bottom:0.5rem;font-size:0.95rem;">⚠️ Case Study Strategy (Part 1 — 20 marks)</div>
+    <p style="font-size:0.88rem;color:#4a5568;line-height:1.6;">All 3 case studies tested your ability to apply marketing concepts to a real scenario. Common themes: <strong>product decisions</strong> (2023 — canned tuna), <strong>consumer impact of illegal/unsafe products</strong> (2024 &amp; 2025 — skin creams, KFC hygiene). Always structure your essay using the 4Ps framework and discuss impact on both <em>consumers</em> and <em>the company</em>. Know your <strong>individual product &amp; service decisions</strong> deeply — they're the most tested case study topic.</p>
+  </div>
+</div>
+
+<!-- SECTION 3: DEFINITIONS -->
+<div id="s3" class="section">
+  <div class="section-title">Section 3: Key Definitions to Memorise</div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;margin-top:0.25rem;">🔴 Products &amp; Branding (Ch. 8–9)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Product</div>
+      <div class="def-text">Anything offered to a market for attention, acquisition, consumption or use that might satisfy a need or want.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Service</div>
+      <div class="def-text">Any activity or benefit that one party can offer to another that is essentially intangible and does not result in the ownership of anything.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">New Product Development (NPD)</div>
+      <div class="def-text">Development of original products, product improvements, product modifications, and new brands through the firm's own R&amp;D efforts.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Product Line</div>
+      <div class="def-text">A group of products that are closely related — function in a similar manner, sold to the same customer groups, marketed through the same channels, or fall within given price ranges.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Product Mix</div>
+      <div class="def-text">The set of all product lines and items that a particular seller offers for sale. Described by width (number of lines), depth (versions per line), and consistency.</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;">🔴 Pricing (Ch. 10)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Price</div>
+      <div class="def-text">The sum of all the values customers give up to gain the benefits of having or using a product or service.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Price Elasticity of Demand</div>
+      <div class="def-text">A measure of the responsiveness of demand to a change in price. <em>Inelastic</em> = demand barely changes; <em>Elastic</em> = demand changes greatly.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Cost-Plus (Mark-up) Pricing</div>
+      <div class="def-text">Adding a standard markup to the cost of the product. Simplest pricing method.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Break-Even Pricing (Target Profit)</div>
+      <div class="def-text">Setting the price at which the company will break even or make a target profit. Uses fixed costs, variable costs and estimated sales volume.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Value-Based Pricing</div>
+      <div class="def-text">Setting price based on buyers' perceptions of value rather than on seller's cost. Opposite of cost-based pricing.</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;">🔴 Channels &amp; Distribution (Ch. 12)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Marketing Channel</div>
+      <div class="def-text">A set of interdependent organizations that help make a product or service available for use or consumption by the consumer or business user.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Vertical Marketing System (VMS)</div>
+      <div class="def-text">A distribution channel structure in which producers, wholesalers, and retailers act as a unified system. Types: Corporate, Contractual, Administered.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Horizontal Marketing System</div>
+      <div class="def-text">Two or more companies at one channel level join together to exploit a new marketing opportunity.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Hybrid (Multichannel) Distribution</div>
+      <div class="def-text">A single firm sets up two or more marketing channels to reach one or more customer segments.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Intensive Distribution</div>
+      <div class="def-text">Stocking the product in as many outlets as possible (e.g. convenience goods).</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Exclusive Distribution</div>
+      <div class="def-text">Giving a limited number of dealers the exclusive right to distribute in their territories (e.g. luxury brands).</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;">🔴 Advertising &amp; Promotion (Ch. 15)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Advertising</div>
+      <div class="def-text">Any paid form of non-personal presentation and promotion of ideas, goods, or services by an identified sponsor.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Public Relations (PR)</div>
+      <div class="def-text">Building good relations with the company's various publics by obtaining favourable publicity, building up a good corporate image, and handling unfavourable rumours, stories and events.</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;">🟠 Segmentation &amp; Positioning (Ch. 7)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Market Segmentation</div>
+      <div class="def-text">Dividing a market into smaller, distinct groups of buyers who might require separate products or marketing mixes.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Market Targeting</div>
+      <div class="def-text">Evaluating each market segment's attractiveness and selecting one or more segments to enter.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Positioning</div>
+      <div class="def-text">Arranging for a product to occupy a clear, distinctive, and desirable place relative to competing products in the minds of target consumers.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Value Proposition</div>
+      <div class="def-text">The full mix of benefits on which a brand is positioned — the full positioning of a brand (also called overall positioning strategy).</div>
+    </div>
+  </div>
+
+  <div style="font-weight:700;color:#1a1a2e;margin-bottom:0.75rem;">🟠 Consumer &amp; Business Behaviour (Ch. 5–6)</div>
+  <div class="def-grid" style="margin-bottom:1.5rem;">
+    <div class="def-card">
+      <div class="def-term">Consumer Buying Behaviour</div>
+      <div class="def-text">The buying behaviour of final consumers — individuals and households who buy goods and services for personal consumption.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Business Buyer Behaviour</div>
+      <div class="def-text">The buying behaviour of organizations that buy goods and services for use in the production of other products and services, or for reselling or renting to others at a profit.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Derived Demand</div>
+      <div class="def-text">Business demand that ultimately comes from (derives from) demand for consumer goods. If consumer demand drops, so does business demand.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">Perception</div>
+      <div class="def-text">The process of selecting, organizing, and interpreting information to form a meaningful picture of the world.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: STAGES & PROCESSES -->
+<div id="s4" class="section">
+  <div class="section-title">Section 4: Stages &amp; Processes Cheat Sheet</div>
+
+  <div class="process-card">
+    <div class="process-title">Product Life Cycle (PLC) — 5 Stages <span class="tag">EXAM FAVOURITE</span></div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Product Development</div>
+      <div class="step"><span class="step-num">2</span> Introduction</div>
+      <div class="step"><span class="step-num">3</span> Growth</div>
+      <div class="step"><span class="step-num">4</span> Maturity</div>
+      <div class="step"><span class="step-num">5</span> Decline</div>
+    </div>
+    <div style="margin-top:0.85rem;overflow-x:auto;">
+      <table style="width:100%;font-size:0.8rem;border-collapse:collapse;">
+        <tr style="background:#f7fafc;">
+          <th style="padding:6px 8px;text-align:left;border:1px solid #e2e8f0;color:#718096;">Stage</th>
+          <th style="padding:6px 8px;text-align:left;border:1px solid #e2e8f0;color:#718096;">Sales</th>
+          <th style="padding:6px 8px;text-align:left;border:1px solid #e2e8f0;color:#718096;">Profits</th>
+          <th style="padding:6px 8px;text-align:left;border:1px solid #e2e8f0;color:#718096;">Price Strategy</th>
+          <th style="padding:6px 8px;text-align:left;border:1px solid #e2e8f0;color:#718096;">Promotion</th>
+        </tr>
+        <tr><td style="padding:5px 8px;border:1px solid #e2e8f0;font-weight:600;">Introduction</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Low/slow</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Negative/low</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Cost-plus</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Heavy — create trial</td></tr>
+        <tr style="background:#f7fafc;"><td style="padding:5px 8px;border:1px solid #e2e8f0;font-weight:600;">Growth</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Rapidly rising</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Rising</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Penetration pricing</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Build awareness</td></tr>
+        <tr><td style="padding:5px 8px;border:1px solid #e2e8f0;font-weight:600;">Maturity</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Slowdown</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Level/declining</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Match/beat competition</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Increase — brand switching</td></tr>
+        <tr style="background:#f7fafc;"><td style="padding:5px 8px;border:1px solid #e2e8f0;font-weight:600;">Decline</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Falling</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Dropping</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Cut price</td><td style="padding:5px 8px;border:1px solid #e2e8f0;">Reduce to minimum</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">New Product Development (NPD) — 8 Stages <span class="tag">EXAM FAVOURITE</span></div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Idea Generation</div>
+      <div class="step"><span class="step-num">2</span> Idea Screening</div>
+      <div class="step"><span class="step-num">3</span> Concept Development &amp; Testing</div>
+      <div class="step"><span class="step-num">4</span> Marketing Strategy Development</div>
+      <div class="step"><span class="step-num">5</span> Business Analysis</div>
+      <div class="step"><span class="step-num">6</span> Product Development</div>
+      <div class="step"><span class="step-num">7</span> Test Marketing</div>
+      <div class="step"><span class="step-num">8</span> Commercialisation</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Consumer Buyer Decision Process — 5 Stages <span class="tag">IMPORTANT</span></div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Need Recognition</div>
+      <div class="step"><span class="step-num">2</span> Information Search</div>
+      <div class="step"><span class="step-num">3</span> Evaluation of Alternatives</div>
+      <div class="step"><span class="step-num">4</span> Purchase Decision</div>
+      <div class="step"><span class="step-num">5</span> Post-Purchase Behaviour</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Business Buying Process — 8 Stages <span class="tag">IMPORTANT</span></div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Problem Recognition</div>
+      <div class="step"><span class="step-num">2</span> General Need Description</div>
+      <div class="step"><span class="step-num">3</span> Product Specification</div>
+      <div class="step"><span class="step-num">4</span> Supplier Search</div>
+      <div class="step"><span class="step-num">5</span> Proposal Solicitation</div>
+      <div class="step"><span class="step-num">6</span> Supplier Selection</div>
+      <div class="step"><span class="step-num">7</span> Order-Routine Specification</div>
+      <div class="step"><span class="step-num">8</span> Performance Review</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Adoption Process for New Products — 5 Stages</div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Awareness</div>
+      <div class="step"><span class="step-num">2</span> Interest</div>
+      <div class="step"><span class="step-num">3</span> Evaluation</div>
+      <div class="step"><span class="step-num">4</span> Trial</div>
+      <div class="step"><span class="step-num">5</span> Adoption</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Market Segmentation, Targeting &amp; Positioning — 4 Steps</div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Segmentation</div>
+      <div class="step"><span class="step-num">2</span> Targeting</div>
+      <div class="step"><span class="step-num">3</span> Differentiation</div>
+      <div class="step"><span class="step-num">4</span> Positioning</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Channel Design — 4 Steps</div>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">1</span> Analyse Consumer Needs</div>
+      <div class="step"><span class="step-num">2</span> Set Channel Objectives</div>
+      <div class="step"><span class="step-num">3</span> Identify Major Alternatives</div>
+      <div class="step"><span class="step-num">4</span> Evaluate Major Alternatives</div>
+    </div>
+  </div>
+
+  <div class="process-card">
+    <div class="process-title">Key Models &amp; Frameworks to Know</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.5rem;margin-top:0.25rem;">
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>4Ps Marketing Mix:</strong> Product, Price, Place, Promotion</div>
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>Maslow's Hierarchy:</strong> Physiological → Safety → Social → Esteem → Self-actualisation</div>
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>3 Perceptual Processes:</strong> Selective Attention, Selective Distortion, Selective Retention</div>
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>3 VMS Types:</strong> Corporate, Contractual, Administered</div>
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>5 Value Propositions:</strong> More for More, More for Same, Same for Less, Less for Much Less, More for Less</div>
+      <div style="background:#f7fafc;border-radius:8px;padding:0.6rem 0.8rem;font-size:0.85rem;"><strong>4 Advertising Objectives:</strong> Inform, Persuade, Remind, Reinforce</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: DEEP DIVES -->
+<div id="s5" class="section">
+  <div class="section-title">Section 5: Priority 1 Topic Deep Dives</div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>1. Product Life Cycle (PLC)</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Simple Explanation</div>
+        <p>Every product has a "life" — it's introduced, grows, matures, then declines. Each stage requires different marketing strategies. The PLC is a framework for planning those strategies.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">5 Stages</div>
+        <ul>
+          <li><strong>Product Development:</strong> No sales yet; company invests money</li>
+          <li><strong>Introduction:</strong> Slow sales growth; profits negative or low; high promotion</li>
+          <li><strong>Growth:</strong> Rapid market acceptance; sales &amp; profits rise; competitors enter</li>
+          <li><strong>Maturity:</strong> Sales slow; most profitable stage; intense competition</li>
+          <li><strong>Decline:</strong> Sales &amp; profits fall; decide to maintain, harvest, or drop the product</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Illustrate the PLC as a diagram, label it and discuss each stage with examples." (2023)</div>
+        <div class="exam-q">"Illustrate the PLC as a diagram. Using examples, explain the characteristics, objectives and strategies of the final stage [Decline]." (2025)</div>
+        <div class="exam-q">Advertising objectives tied to PLC stages: Inform (Introduction), Persuade (Growth/Maturity), Remind (Maturity)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>2. Market Segmentation — Behavioral Variables</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Simple Explanation</div>
+        <p>Behavioral segmentation divides buyers based on their knowledge, attitudes, uses, or responses to a product. It's the most direct form of segmentation — focusing on what consumers actually DO.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">5 Behavioral Variables (memorise these)</div>
+        <ul>
+          <li><strong>Occasions:</strong> When do they buy/use? (e.g. Easter eggs at Easter)</li>
+          <li><strong>Benefits Sought:</strong> What benefit do they want? (e.g. whitening vs sensitivity toothpaste)</li>
+          <li><strong>User Status:</strong> Non-users, ex-users, potential users, first-time users, regular users</li>
+          <li><strong>Usage Rate:</strong> Light, medium, heavy users (heavy users = 80/20 rule)</li>
+          <li><strong>Loyalty Status:</strong> Hard-core loyal, split loyal, shifting loyal, switchers</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">4 Bases of Segmentation</div>
+        <ul>
+          <li><strong>Geographic:</strong> Region, city, climate</li>
+          <li><strong>Demographic:</strong> Age, gender, income, occupation (most popular)</li>
+          <li><strong>Psychographic:</strong> Social class, lifestyle, personality</li>
+          <li><strong>Behavioral:</strong> Above 5 variables</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Elaborate on how companies can use the variables of behavioral segmentation for market segmentation. Give examples." (2025)</div>
+        <div class="exam-q">"Using examples from the South Pacific, explain how you will go about segmenting a market in terms of the five behavioral variables." (2023)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>3. Business Markets vs Consumer Markets</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Simple Explanation</div>
+        <p>Business markets buy goods to produce other goods or to resell. They differ from consumer markets in structure, demand characteristics, and the complexity of the buying process.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Key Differences</div>
+        <ul>
+          <li><strong>Fewer but larger buyers</strong> (vs millions of consumers)</li>
+          <li><strong>Geographically concentrated</strong></li>
+          <li><strong>Derived demand:</strong> demand comes from consumer demand</li>
+          <li><strong>Price inelastic:</strong> price changes don't greatly affect demand</li>
+          <li><strong>More complex buying decisions</strong> — buying centre involved</li>
+          <li><strong>Professional buyers</strong> — trained purchasing agents</li>
+          <li><strong>Direct purchasing</strong> — often buy directly from producers</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">4 Key Influences on Business Buyers</div>
+        <ul>
+          <li><strong>Environmental:</strong> economic trends, technology, regulations</li>
+          <li><strong>Organisational:</strong> objectives, policies, procedures</li>
+          <li><strong>Interpersonal:</strong> authority, status, empathy</li>
+          <li><strong>Individual:</strong> age, education, job position, personality, risk attitudes</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Using a few examples, discuss how the business market differs from consumer markets." (2025)</div>
+        <div class="exam-q">"Explain the six individual factors that influence business buyers." (2023)</div>
+        <div class="exam-q">"Elaborate on how the business market differs from the consumer market, in terms of marketing structure and demand." (2024)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>4. Advertising — Objectives, Execution Styles, Media</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">3 Advertising Objectives</div>
+        <ul>
+          <li><strong>Informative:</strong> Used at Introduction stage — builds primary demand, informs about new products</li>
+          <li><strong>Persuasive:</strong> Used at Growth stage — builds selective demand, comparative ads</li>
+          <li><strong>Reminder:</strong> Used at Maturity stage — keeps consumers thinking about the product</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">9 Creative Execution Styles (memorise all)</div>
+        <ul>
+          <li>Slice of Life — everyday normal setting</li>
+          <li>Lifestyle — shows product fitting a lifestyle</li>
+          <li>Fantasy — creates fantasy around product</li>
+          <li>Mood or Image — evokes mood (beauty, love)</li>
+          <li>Testimonial/Endorsement — ordinary person or celebrity</li>
+          <li>Musical — jingle or song</li>
+          <li>Personality Symbol — animated or real character</li>
+          <li>Technical Expertise — shows company's expertise</li>
+          <li>Scientific Evidence — surveys or scientific data</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">4 Media Selection Factors</div>
+        <ul>
+          <li>Reach — number of people exposed</li>
+          <li>Frequency — how many times exposed</li>
+          <li>Impact — qualitative value of exposure</li>
+          <li>Media timing — seasonal, continuity, pulsing</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Explain any three of the nine advertising execution styles, using relevant South Pacific examples." (2023)</div>
+        <div class="exam-q">"Describe all advertising objectives with examples. When can these be used in terms of PLC stages?" (2025)</div>
+        <div class="exam-q">"Elaborate on the four factors that marketers must decide on when selecting advertising media." (2024)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>5. Marketing Channels</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Simple Explanation</div>
+        <p>Marketing channels are the pathways through which products move from producer to final consumer. The number of intermediary levels = length of the channel.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Consumer Channel Levels</div>
+        <ul>
+          <li><strong>Channel 1 (Direct):</strong> Producer → Consumer</li>
+          <li><strong>Channel 2:</strong> Producer → Retailer → Consumer</li>
+          <li><strong>Channel 3:</strong> Producer → Wholesaler → Retailer → Consumer</li>
+          <li><strong>Channel 4:</strong> Producer → Agent → Wholesaler → Retailer → Consumer</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">3 Types of Channel Organisations (tested in 2025)</div>
+        <ul>
+          <li><strong>Vertical Marketing System (VMS):</strong> Channel members act as one unified system. 3 types: Corporate, Contractual (franchise), Administered</li>
+          <li><strong>Horizontal Marketing System:</strong> Two+ companies at same level join for new opportunity</li>
+          <li><strong>Hybrid/Multichannel:</strong> Single firm uses two or more channels to reach different segments</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Upstream vs Downstream (tested in 2024)</div>
+        <ul>
+          <li><strong>Upstream:</strong> Suppliers who supply raw materials/components to the company</li>
+          <li><strong>Downstream:</strong> Marketing channels — distributors, wholesalers, retailers who connect company to buyers</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Compare and contrast vertical, horizontal and hybrid marketing channel networks with examples." (2025)</div>
+        <div class="exam-q">"Elaborate on channel 3 and channel 4 of the consumer market only, with South Pacific examples." (2023)</div>
+        <div class="exam-q">"Elaborate on the upstream and downstream supply chain channel members." (2024)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>6. Pricing — Demand, Elasticity &amp; Break-Even</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Price-Demand Relationship</div>
+        <p>Normally, as price rises, demand falls (downward-sloping curve). <strong>Exception: Prestige/luxury goods</strong> — demand curve slopes upward because high price signals quality and exclusivity.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Price Elasticity</div>
+        <ul>
+          <li><strong>Inelastic demand:</strong> Price change has little effect on demand (e.g. petrol, cigarettes)</li>
+          <li><strong>Elastic demand:</strong> Price change greatly affects demand (e.g. luxury goods, non-necessities)</li>
+          <li><strong>Price floor:</strong> Minimum price — set at the point of covering costs (must cover variable + fixed)</li>
+          <li><strong>Price ceiling:</strong> Maximum price — set by consumer demand/perception of value</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Break-Even Chart</div>
+        <p>Break-even point = where Total Revenue = Total Costs. The chart shows Fixed Costs (horizontal line), Total Costs (rising line), and Total Revenue (rising line). Where TR and TC intersect = break-even point. Any sales beyond that = profit.</p>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Explain demand and elaborate on the price-demand relationship. Also discuss an exception to the rule." (2025)</div>
+        <div class="exam-q">"Discuss price elasticity of demand with South Pacific examples. What is the importance of price floor and price ceiling?" (2023)</div>
+        <div class="exam-q">"Graphically illustrate the break-even chart and explain how it helps determine a target price or profit." (2024)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header">
+      <h3>7. Promotion Tools — Consumer &amp; Trade</h3>
+      <span style="background:#fed7d7;color:#c53030;font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:20px;">All 3 papers</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-section">
+        <div class="topic-section-title">Consumer Promotion Tools (tested 2025)</div>
+        <ul>
+          <li><strong>Samples:</strong> Free trial of product</li>
+          <li><strong>Coupons:</strong> Savings on purchase of specific products</li>
+          <li><strong>Cash rebates/refunds:</strong> Price reduction after purchase</li>
+          <li><strong>Premiums:</strong> Goods offered free/at low cost as incentive</li>
+          <li><strong>Point-of-purchase promotions:</strong> Displays at the point of sale</li>
+          <li><strong>Contests, sweepstakes, games:</strong> Chance to win</li>
+          <li><strong>Event marketing:</strong> Sponsorship of events</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Trade Promotion Tools (tested 2023)</div>
+        <ul>
+          <li><strong>Discounts:</strong> Price reduction on purchases during a specific period</li>
+          <li><strong>Allowances:</strong> Reductions for agreeing to feature the manufacturer's products</li>
+          <li><strong>Free goods:</strong> Extra merchandise for buying certain quantity</li>
+          <li><strong>Push money:</strong> Cash/gifts to dealers for pushing manufacturer's products</li>
+          <li><strong>Specialty advertising items:</strong> Pens, calendars, etc. with company name</li>
+        </ul>
+      </div>
+      <div class="topic-section">
+        <div class="topic-section-title">Common Exam Questions</div>
+        <div class="exam-q">"Using examples, explain any five consumer promotion tools." (2025)</div>
+        <div class="exam-q">"Discuss the five common trade promotion tools that companies can use for their business market customers." (2023)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: PREDICTED TOPICS -->
+<div id="s6" class="section">
+  <div class="section-title">Section 6: Predicted High-Likelihood Exam Topics</div>
+  <p style="font-size:0.88rem;color:#718096;margin-bottom:1.25rem;">Based on repetition patterns across all 3 past papers and topics not recently tested.</p>
+
+  <div class="predicted-item">
+    <span class="predicted-badge">🔥 Very Likely</span>
+    <div class="predicted-content">
+      <h4>Product Life Cycle — Diagram + Decline Stage Strategies</h4>
+      <p>Asked in 2023 (all stages) and 2025 (decline stage specifically). Expect either a full diagram question or a question about one specific stage and its marketing mix strategies. Know ALL 5 stages cold.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge">🔥 Very Likely</span>
+    <div class="predicted-content">
+      <h4>Behavioral Segmentation — All 5 Variables with Examples</h4>
+      <p>Appeared in 2023 and 2025 in nearly identical wording. Expect the same again. Memorise all 5 variables (Occasions, Benefits, User Status, Usage Rate, Loyalty Status) and have at least one South Pacific example for each.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge">🔥 Very Likely</span>
+    <div class="predicted-content">
+      <h4>Advertising Execution Styles OR Advertising Objectives + PLC</h4>
+      <p>Both have appeared across all 3 papers in some form. In 2025: objectives + PLC link. In 2023: execution styles (3 of 9). In 2024: media selection. Any of these could repeat. Know all 9 execution styles and all 3 objectives.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge likely">⚡ Likely</span>
+    <div class="predicted-content">
+      <h4>Pricing — Break-Even Chart OR Price Elasticity</h4>
+      <p>Break-even appeared in 2024. Elasticity appeared in 2023 and 2025. The break-even chart is testable again. Be able to draw, label, and explain it fully. Know what price floor and price ceiling mean.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge likely">⚡ Likely</span>
+    <div class="predicted-content">
+      <h4>Marketing Channels — Channel Types OR VMS</h4>
+      <p>Channel structure questions appeared all 3 years. 2025 tested all 3 channel organisations (VMS, Horizontal, Hybrid). 2023 tested specific channel levels. 2024 tested upstream/downstream. Any angle is possible.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge likely">⚡ Likely</span>
+    <div class="predicted-content">
+      <h4>Product Mix &amp; Product Line Decisions</h4>
+      <p>Appeared in 2025. Know the difference between product line (length, stretching, filling) and product mix (width, depth, consistency). Have examples ready.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge likely">⚡ Likely</span>
+    <div class="predicted-content">
+      <h4>Positioning &amp; Brand Value Propositions (5 types)</h4>
+      <p>Appeared in 2024. Know all 5: More for More, More for the Same, Same for Less, Less for Much Less, More for Less. Have examples — South Pacific brands preferred.</p>
+    </div>
+  </div>
+
+  <div class="predicted-item">
+    <span class="predicted-badge likely">⚡ Likely</span>
+    <div class="predicted-content">
+      <h4>New Product Failure Reasons</h4>
+      <p>Appeared in 2024 (6 factors). Know the 9 reasons: overestimated market size, poor design, wrong positioning, wrong launch time, expensive, poor advertising, favoured idea promoted, high production cost, stiff competition.</p>
+    </div>
+  </div>
+
+  <div style="background:#ebf8ff;border-radius:12px;padding:1.25rem;border-left:5px solid #3182ce;margin-top:1rem;">
+    <div style="font-weight:700;color:#2b6cb0;margin-bottom:0.5rem;">📌 Case Study Tips (Part 1 — 20 marks, always compulsory)</div>
+    <ul style="font-size:0.88rem;color:#2c5282;line-height:1.8;padding-left:1.2rem;">
+      <li>Past themes: product/hygiene issues and consumer harm. Expect a business ethics/consumer protection angle.</li>
+      <li>Structure: Intro → Consumer impact → Company impact → Lessons as a marketer → Conclusion</li>
+      <li>Link to theory: use terms like 4Ps, individual product decisions, consumer satisfaction, brand equity, societal marketing concept</li>
+      <li>Always recommend specific actions a marketer should take</li>
+      <li>Use South Pacific examples where you can</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
